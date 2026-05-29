@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Environment Report</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151b2d;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --primary: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --border: #1e293b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 24px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--primary);
+        }
+        .timestamp {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .card-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .card-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .status-success {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        .status-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+        .status-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        .section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .list-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .item-meta {
+            display: flex;
+            flex-direction: column;
+        }
+        .item-title {
+            font-weight: 600;
+        }
+        .item-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+        .badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="main-title">Developer Environment Report</h1>
+            <span class="timestamp" id="report-time">Generated: {generated_at}</span>
+        </div>
+
+        <div class="grid">
+            <div class="card" id="card-lint">
+                <div class="card-title">Lint Status</div>
+                <div class="card-value" id="val-lint">{lint_errors} Errors</div>
+                <div class="card-status {lint_status_class}">{lint_status}</div>
+            </div>
+            <div class="card" id="card-security">
+                <div class="card-title">Security Scan</div>
+                <div class="card-value" id="val-security">{secrets_found} Secrets</div>
+                <div class="card-status {security_status_class}">{security_status}</div>
+            </div>
+            <div class="card" id="card-build">
+                <div class="card-title">Last Build</div>
+                <div class="card-value" id="val-build">{build_duration}s</div>
+                <div class="card-status {build_status_class}">{build_status}</div>
+            </div>
+        </div>
+
+        <div class="section" id="section-details">
+            <h2 class="section-title">Report Details</h2>
+            <div class="list-item" id="detail-1">
+                <div class="item-meta">
+                    <span class="item-title">Config File Linting</span>
+                    <span class="item-desc" id="lint-desc">{lint_message}</span>
+                </div>
+                <span class="badge {lint_status_class}">{lint_status}</span>
+            </div>
+            <div class="list-item" id="detail-2">
+                <div class="item-meta">
+                    <span class="item-title">Credentials Scanning</span>
+                    <span class="item-desc" id="secrets-desc">{secrets_message}</span>
+                </div>
+                <span class="badge {security_status_class}">{security_status}</span>
+            </div>
+            <div class="list-item" id="detail-3">
+                <div class="item-meta">
+                    <span class="item-title">Build Verification</span>
+                    <span class="item-desc" id="build-desc">{build_message}</span>
+                </div>
+                <span class="badge {build_status_class}">{build_status}</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

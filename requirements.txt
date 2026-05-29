@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+typer
+rich
+requests
+beautifulsoup4
